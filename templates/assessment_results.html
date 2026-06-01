@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Results — Git GUI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container container-wide">
+        <h1>Git GUI</h1>
+        <p class="subtitle">Repository Operational Awareness Tool</p>
+        <h2 class="result-title">Repository Assessment</h2>
+        <p class="discovery-note">Rule-based assessment. No AI or LLM integration.</p>
+
+        <dl class="discovery-list">
+            <dt>Repository Name</dt>
+            <dd>{{ knowledge.repo_name }}</dd>
+            <dt>Repository State</dt>
+            <dd>{{ assessment.repository_state }}</dd>
+            <dt>Delivery Readiness</dt>
+            <dd>{{ assessment.delivery_readiness }}</dd>
+            <dt>Confidence Score</dt>
+            <dd>{{ assessment.confidence_score }}</dd>
+        </dl>
+
+        <section class="assessment-section">
+            <h3>Strengths</h3>
+            {% if assessment.strengths %}
+            <ul class="assessment-list">
+                {% for item in assessment.strengths %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="empty-list">None identified.</p>
+            {% endif %}
+        </section>
+
+        <section class="assessment-section">
+            <h3>Weaknesses</h3>
+            {% if assessment.weaknesses %}
+            <ul class="assessment-list">
+                {% for item in assessment.weaknesses %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="empty-list">None identified.</p>
+            {% endif %}
+        </section>
+
+        <section class="assessment-section">
+            <h3>Recommended Next Action</h3>
+            <p>{{ assessment.recommended_next_action }}</p>
+        </section>
+
+        <section class="assessment-section">
+            <h3>Evidence Summary</h3>
+            <dl class="discovery-list">
+                <dt>README</dt>
+                <dd>{{ knowledge.evidence.readme.found }}</dd>
+                <dt>Docker</dt>
+                <dd>{{ knowledge.evidence.docker.found }}</dd>
+                <dt>Docker Compose</dt>
+                <dd>{{ knowledge.evidence.docker_compose.found }}</dd>
+                <dt>Terraform</dt>
+                <dd>{{ knowledge.evidence.terraform.found }}</dd>
+                <dt>GitHub Actions</dt>
+                <dd>{{ knowledge.evidence.github_actions.found }}</dd>
+                <dt>current_state.md</dt>
+                <dd>{{ knowledge.evidence.current_state.found }}</dd>
+                <dt>Files Scanned</dt>
+                <dd>{{ knowledge.files_scanned }}</dd>
+            </dl>
+        </section>
+
+        <section class="assessment-section">
+            <h3>Evidence Paths</h3>
+            {% for label, key in evidence_labels %}
+            <div class="evidence-path-group">
+                <h4>{{ label }}</h4>
+                {% set paths = knowledge.evidence[key].paths %}
+                {% if paths %}
+                <ul class="path-list">
+                    {% for path in paths %}
+                    <li><code>{{ path }}</code></li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="empty-list">None detected.</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+
+        <p class="discovery-meta">
+            <strong>Uploaded file:</strong> {{ uploaded_filename }}<br>
+            <strong>Extracted path:</strong> {{ knowledge.extracted_path }}
+        </p>
+        <p><a href="/">Back to homepage</a></p>
+    </main>
+</body>
+</html>

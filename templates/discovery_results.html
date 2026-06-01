@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discovery Results — Git GUI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Git GUI</h1>
+        <p class="subtitle">Repository Operational Awareness Tool</p>
+        <h2 class="result-title">Repository Discovery Results</h2>
+        <p class="discovery-note">Evidence only. No scoring or assessment.</p>
+        <dl class="discovery-list">
+            <dt>Repository Name</dt>
+            <dd>{{ discovery.repo_name }}</dd>
+            <dt>README Found</dt>
+            <dd>{{ discovery.readme_found }}</dd>
+            <dt>Docker Found</dt>
+            <dd>{{ discovery.docker_found }}</dd>
+            <dt>Terraform Found</dt>
+            <dd>{{ discovery.terraform_found }}</dd>
+            <dt>GitHub Actions Found</dt>
+            <dd>{{ discovery.github_actions_found }}</dd>
+            <dt>current_state.md Found</dt>
+            <dd>{{ discovery.current_state_found }}</dd>
+            <dt>Files Scanned</dt>
+            <dd>{{ discovery.files_scanned }}</dd>
+        </dl>
+        <p class="discovery-meta">
+            <strong>Uploaded file:</strong> {{ uploaded_filename }}<br>
+            <strong>Extracted path:</strong> {{ discovery.extracted_path }}
+        </p>
+        <p><a href="/">Back to homepage</a></p>
+    </main>
+</body>
+</html>

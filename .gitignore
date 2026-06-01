@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+uploads/*
+!uploads/.gitkeep
+extracted_repos/*
+!extracted_repos/.gitkeep
+reports/*
+!reports/.gitkeep
+!reports/deployment_readiness_report.md

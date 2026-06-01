@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} — Git GUI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Git GUI</h1>
+        <p class="subtitle">Repository Operational Awareness Tool</p>
+        <h2 class="result-title">{{ title }}</h2>
+        <p class="result-message">{{ message|safe }}</p>
+        <p><a href="/">Back to homepage</a></p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git GUI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Git GUI</h1>
+        <p class="subtitle">Repository Operational Awareness Tool</p>
+        <dl class="status-list">
+            <dt>Current Loop</dt>
+            <dd>Loop 1 - Local MVP Build</dd>
+            <dt>Status</dt>
+            <dd>ACI-04 Assessment Engine</dd>
+        </dl>
+        <section class="upload-section">
+            <h2>Repository ZIP Upload</h2>
+            <form method="POST" action="/upload" enctype="multipart/form-data" class="upload-form">
+                <label for="repo_zip">Repository ZIP file</label>
+                <input type="file" id="repo_zip" name="repo_zip" accept=".zip,application/zip">
+                <button type="submit">Upload Repository ZIP</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
