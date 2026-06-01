@@ -6,7 +6,7 @@ Git GUI is a repository operational awareness tool. Its long-term purpose is to 
 
 ## Current status
 
-ACI-04 Assessment Engine — uploads ZIP archives, extracts them, discovers evidence with paths, builds a knowledge object, and displays rule-based assessments.
+ACI-06 Documentation Bootstrap — Nebula Documentation Standard v2 under `docs/`. Application capability unchanged since ACI-04 (upload, extract, discover, assess).
 
 ## Current loop
 
@@ -86,15 +86,44 @@ Discovery captures boolean flags and relative paths for:
 - AI-generated narratives or recommendations beyond simple rules
 - PAPE calculations, commit, push, or deploy
 
-## Telemetry / teltree folder purpose
+## Documentation layout
 
-The `telemetry/` folder stores Nebula operational teltrees for AIW execution results:
+Dual-audience documentation lives under `docs/`:
 
-- `telemetry/aiw_success_reports/` — reports after successful ACI completion
-- `telemetry/aiw_error_reports/` — reports for blockers, errors, or failed validation
-- `telemetry/README.md` — definitions and usage guidance
+```
+docs/
+├── nebula/              # Nebula operators (telemetry, state, terminology)
+│   ├── telemetry/       # AIW success/error reports
+│   ├── guidance/        # Operational guidance (reserved)
+│   ├── passdowns/       # Operator passdowns (reserved)
+│   ├── assessments/     # Nebula assessments (reserved)
+│   ├── noc_art/         # N.O.C. Art (reserved)
+│   ├── terminology.md   # Nebula glossary
+│   └── current_state.md # Live PA/PE/PAPE and loop status
+├── architecture.md      # System design (DevOps / IT)
+├── deployment.md        # PA and local setup
+├── operations.md        # Day-to-day usage
+├── troubleshooting.md
+├── known_issues.md
+├── onboarding.md
+├── changelog.md
+└── adr/                 # Architecture decision records
+```
 
-See `telemetry/README.md` for full details.
+| Audience | Start here |
+|----------|------------|
+| DevOps / IT | `docs/onboarding.md` |
+| Nebula operators | `docs/nebula/terminology.md` |
+
+## Telemetry / teltree
+
+Nebula operational teltrees are under `docs/nebula/telemetry/`:
+
+- `docs/nebula/telemetry/aiw_success_reports/` — successful ACI completion
+- `docs/nebula/telemetry/aiw_error_reports/` — errors and blockers
+- `docs/nebula/telemetry/README.md` — usage guidance
+
+See `docs/nebula/telemetry/README.md` for details.
 
 ## Prior ACIs (summary)
 
@@ -102,3 +131,5 @@ See `telemetry/README.md` for full details.
 - **ACI-02** — ZIP upload intake, `.gitignore`, telemetry folders
 - **ACI-03** — Safe extraction and evidence discovery
 - **ACI-04** — Evidence paths, knowledge object, assessment engine, assessment UI
+- **ACI-05 / ACI-05R** — PA package, version control verification
+- **ACI-06** — Documentation Standard v2 under `docs/`

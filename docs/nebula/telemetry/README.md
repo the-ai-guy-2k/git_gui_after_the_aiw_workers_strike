@@ -16,7 +16,7 @@ A report created when an AIW encounters a blocker, error, failed validation, sco
 
 ## Usage
 
-- Success reports go in `telemetry/aiw_success_reports/`
-- Error reports go in `telemetry/aiw_error_reports/`
+- Success reports go in `docs/nebula/telemetry/aiw_success_reports/`
+- Error reports go in `docs/nebula/telemetry/aiw_error_reports/`
 - Reports should be timestamped when created
 - Reports support Nebula continuity, review, and operational learning
